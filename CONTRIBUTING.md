@@ -1,206 +1,206 @@
-# 贡献指南
+# Contributing Guide
 
-感谢您对Microverse项目的关注！我们欢迎所有形式的贡献，包括但不限于代码、文档、测试、反馈和建议。
+Thank you for your interest in the Microverse project! We welcome all forms of contribution, including but not limited to code, documentation, tests, feedback, and suggestions.
 
-## 🤝 如何贡献
+## 🤝 How to Contribute
 
-### 报告问题
+### Report Issues
 
-如果您发现了bug或有功能建议，请：
+If you find a bug or have feature suggestions, please:
 
-1. 首先检查[现有Issues](https://github.com/KsanaDock/Microverse/issues)，确保问题尚未被报告
-2. 创建新的Issue，并提供以下信息：
-   - 清晰的问题描述
-   - 重现步骤（如果是bug）
-   - 预期行为和实际行为
-   - 系统环境信息（操作系统、Godot版本等）
-   - 相关截图或日志（如果适用）
+1. First check [existing Issues](https://github.com/KsanaDock/Microverse/issues) to ensure the problem hasn't been reported
+2. Create a new Issue and provide the following information:
+   - Clear problem description
+   - Reproduction steps (if it's a bug)
+   - Expected behavior and actual behavior
+   - System environment information (operating system, Godot version, etc.)
+   - Relevant screenshots or logs (if applicable)
 
-### 提交代码
+### Submit Code
 
-#### 准备工作
+#### Preparation
 
-1. Fork本项目到您的GitHub账户
-2. 克隆您的Fork到本地：
+1. Fork this project to your GitHub account
+2. Clone your Fork locally:
    ```bash
    git clone https://github.com/KsanaDock/Microverse.git
    cd microverse
    ```
-3. 添加上游仓库：
+3. Add the upstream repository:
    ```bash
    git remote add upstream https://github.com/KsanaDock/Microverse.git
    ```
 
-#### 开发流程
+#### Development Process
 
-1. 创建新的功能分支：
+1. Create a new feature branch:
    ```bash
    git checkout -b feature/your-feature-name
    ```
 
-2. 进行开发：
-   - 遵循项目的代码风格
-   - 添加必要的注释
-   - 确保代码可以正常运行
+2. Develop:
+   - Follow the project's code style
+   - Add necessary comments
+   - Ensure code runs correctly
 
-3. 提交更改：
+3. Commit your changes:
    ```bash
    git add .
    git commit -m "feat: add your feature description"
    ```
 
-4. 推送到您的Fork：
+4. Push to your Fork:
    ```bash
    git push origin feature/your-feature-name
    ```
 
-5. 创建Pull Request
+5. Create a Pull Request
 
-## 📝 代码规范
+## 📝 Code Standards
 
-### GDScript编码规范
+### GDScript Coding Standards
 
-1. **命名约定**：
-   - 变量和函数使用snake_case：`my_variable`, `calculate_damage()`
-   - 常量使用UPPER_CASE：`MAX_HEALTH`, `DEFAULT_SPEED`
-   - 类名使用PascalCase：`CharacterManager`, `DialogService`
+1. **Naming Conventions**:
+   - Use snake_case for variables and functions: `my_variable`, `calculate_damage()`
+   - Use UPPER_CASE for constants: `MAX_HEALTH`, `DEFAULT_SPEED`
+   - Use PascalCase for class names: `CharacterManager`, `DialogService`
 
-2. **缩进和格式**：
-   - 使用Tab缩进（Godot默认）
-   - 每行最大长度100字符
-   - 函数之间空一行
+2. **Indentation and Formatting**:
+   - Use Tab indentation (Godot default)
+   - Maximum line length 100 characters
+   - One blank line between functions
 
-3. **注释**：
-   - 为复杂逻辑添加注释
-   - 公共函数应有文档注释
-   - 使用中文注释（项目主要面向中文用户）
+3. **Comments**:
+   - Add comments for complex logic
+   - Public functions should have documentation comments
+   - Use English comments
 
-4. **示例**：
+4. **Example**:
    ```gdscript
-   # 计算角色之间的距离
-   # @param character1: 第一个角色
-   # @param character2: 第二个角色
-   # @return: 两个角色之间的距离
+   # Calculate distance between characters
+   # @param character1: First character
+   # @param character2: Second character
+   # @return: Distance between the two characters
    func calculate_distance(character1: Node2D, character2: Node2D) -> float:
        var distance = character1.global_position.distance_to(character2.global_position)
        return distance
    ```
 
-### 文件组织
+### File Organization
 
-1. **脚本文件**：
-   - 按功能模块组织在`script/`目录下
-   - AI相关脚本放在`script/ai/`
-   - UI相关脚本放在`script/ui/`
+1. **Script Files**:
+   - Organize by functionality modules in the `script/` directory
+   - Place AI-related scripts in `script/ai/`
+   - Place UI-related scripts in `script/ui/`
 
-2. **场景文件**：
-   - 角色场景放在`scene/characters/`
-   - UI场景放在`scene/ui/`
-   - 地图场景放在`scene/maps/`
+2. **Scene Files**:
+   - Character scenes in `scene/characters/`
+   - UI scenes in `scene/ui/`
+   - Map scenes in `scene/maps/`
 
-3. **资源文件**：
-   - 图片资源放在`asset/`对应子目录
-   - 字体文件放在`asset/fonts/`
+3. **Resource Files**:
+   - Image resources in `asset/` subdirectories
+   - Font files in `asset/fonts/`
 
-## 🧪 测试
+## 🧪 Testing
 
-虽然项目目前没有自动化测试框架，但请确保：
+Although the project currently doesn't have an automated testing framework, please ensure:
 
-1. 您的代码在Godot编辑器中没有错误
-2. 相关功能可以正常运行
-3. 没有破坏现有功能
+1. Your code has no errors in the Godot editor
+2. Relevant features work correctly
+3. Existing functionality is not broken
 
-## 📚 文档
+## 📚 Documentation
 
-如果您的贡献涉及新功能或API更改：
+If your contribution involves new features or API changes:
 
-1. 更新相关的文档文件
-2. 在代码中添加适当的注释
-3. 如果需要，更新README.md
+1. Update relevant documentation files
+2. Add appropriate comments in the code
+3. Update README.md if necessary
 
-## 🔄 Pull Request流程
+## 🔄 Pull Request Process
 
-1. **PR标题**：使用清晰的标题描述您的更改
-   - `feat: 添加新的AI角色系统`
-   - `fix: 修复对话系统内存泄漏`
-   - `docs: 更新API文档`
+1. **PR Title**: Use a clear title describing your changes
+   - `feat: add new AI character system`
+   - `fix: fix dialogue system memory leak`
+   - `docs: update API documentation`
 
-2. **PR描述**：
-   - 描述您的更改内容
-   - 说明更改的原因
-   - 列出相关的Issue（如果有）
-   - 提供测试说明
+2. **PR Description**:
+   - Describe your changes
+   - Explain the reason for changes
+   - List related Issues (if any)
+   - Provide testing instructions
 
-3. **代码审查**：
-   - 维护者会审查您的代码
-   - 根据反馈进行必要的修改
-   - 所有检查通过后，PR将被合并
+3. **Code Review**:
+   - Maintainers will review your code
+   - Make necessary modifications based on feedback
+   - PR will be merged after all checks pass
 
-## 🎯 贡献领域
+## 🎯 Contribution Areas
 
-我们特别欢迎以下方面的贡献：
+We especially welcome contributions in the following areas:
 
-### 核心功能
-- AI对话系统优化
-- 新的AI服务提供商集成
-- 角色行为和决策系统
-- 记忆系统改进
+### Core Features
+- AI dialogue system optimization
+- New AI service provider integration
+- Character behavior and decision systems
+- Memory system improvements
 
-### 用户界面
-- UI/UX改进
-- 新的主题和样式
-- 可访问性增强
-- 移动端适配
+### User Interface
+- UI/UX improvements
+- New themes and styles
+- Accessibility enhancements
+- Mobile device adaptation
 
-### 内容创作
-- 新的角色和背景故事
-- 场景和地图设计
-- 音效和音乐
-- 本地化和翻译
+### Content Creation
+- New characters and backstories
+- Scene and map design
+- Sound effects and music
+- Localization and translation
 
-### 技术改进
-- 性能优化
-- 代码重构
-- 错误处理改进
-- 日志和调试工具
+### Technical Improvements
+- Performance optimization
+- Code refactoring
+- Error handling improvements
+- Logging and debugging tools
 
-### 文档和教程
-- API文档
-- 使用教程
-- 开发指南
-- 示例项目
+### Documentation and Tutorials
+- API documentation
+- Usage tutorials
+- Development guides
+- Example projects
 
-## 🏷️ 提交消息规范
+## 🏷️ Commit Message Standards
 
-使用以下前缀来标识提交类型：
+Use the following prefixes to identify commit types:
 
-- `feat:` 新功能
-- `fix:` 错误修复
-- `docs:` 文档更新
-- `style:` 代码格式化（不影响功能）
-- `refactor:` 代码重构
-- `test:` 测试相关
-- `chore:` 构建过程或辅助工具的变动
+- `feat:` New feature
+- `fix:` Bug fix
+- `docs:` Documentation update
+- `style:` Code formatting (no functional change)
+- `refactor:` Code refactoring
+- `test:` Test-related
+- `chore:` Build process or auxiliary tool changes
 
-示例：
+Examples:
 ```
-feat: 添加Kimi AI模型支持
-fix: 修复角色移动时的碰撞检测问题
-docs: 更新API配置文档
+feat: add Kimi AI model support
+fix: fix character collision detection issue
+docs: update API configuration documentation
 ```
 
-## 📞 联系方式
+## 📞 Contact
 
-如果您有任何问题或需要帮助：
+If you have any questions or need help:
 
-- 创建Issue进行讨论
-- 发送邮件至：ksanadock@example.com
-- 加入我们的社区讨论
+- Create an Issue for discussion
+- Email: ksanadock@example.com
+- Join our community discussions
 
-## 📄 许可证
+## 📄 License
 
-通过贡献代码，您同意您的贡献将在MIT许可证下发布。
+By contributing code, you agree that your contribution will be released under the MIT License.
 
 ---
 
-再次感谢您的贡献！每一个贡献都让Microverse变得更好。
+Thank you again for your contribution! Every contribution makes Microverse better.
